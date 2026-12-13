@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baja-X Speedrun Leaderboard</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="topbar">
+  <span class="brand">BAJA-X<span class="brand-aksen">RUN</span></span>
+  <span class="menu aktif">Leaderboards</span>
+  <span class="menu">Blockchain</span>
+  <span class="menu">Guides</span>
+  <span class="menu">Help</span>
+  <span class="spacer"></span>
+  <span id="status" class="badge ok">Memuat...</span>
+</nav>
+
+<main>
+  <section class="kartu-game">
+    <img class="cover" src="/logo.png" alt="Logo Baja-X">
+    <div>
+      <h1>Baja-X <span class="tahun">[2026]</span></h1>
+      <p class="seri">Baja-X Series</p>
+      <span class="chip">PC</span>
+      <div class="tautan">
+        <span class="chip gelap">Unity</span>
+        <span class="chip gelap">Private Blockchain</span>
+        <span class="chip gelap">Speedrun</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <span class="tab aktif">Leaderboards</span>
+    <a class="tab" href="#rantai-blok">Blockchain</a>
+    <span class="tab">Rules</span>
+    <span class="tab">Stats</span>
+  </nav>
+
+  <div class="layout">
+    <section class="kolom-utama">
+      <div class="kategori">
+        <span class="pill aktif">Level 1 Any%</span>
+        <span class="pill">Boss%</span>
+        <span class="pill">Skin Hunt</span>
+      </div>
+
+      <div class="panel-tabel">
+        <div class="bar-tabel">
+          <span class="judul-tabel">Leaderboard</span>
+          <span class="catatan">waktu tercatat di blockchain, tercepat paling atas</span>
+        </div>
+        <div id="peringkat"></div>
+      </div>
+
+      <section class="panel-kontrol">
+        <h2>Catat Manual</h2>
+        <input id="data" placeholder="Contoh: Skin Api pindah ke Pemain 2">
+        <button class="tambah" id="btn-tambah">Tambah Blok</button>
+        <button class="aksi" id="btn-validasi">Validasi Rantai</button>
+        <button class="bahaya" id="btn-rusak">Simulasi Ubah Data</button>
+        <button class="aksi" id="btn-reset">Reset</button>
+      </section>
+
+      <section id="rantai-blok">
+        <h2 class="judul-bagian">Rantai Blok</h2>
+        <div id="rantai"></div>
+      </section>
+    </section>
+
+    <aside class="kolom-samping">
+      <section class="panel-samping">
+        <h2>GAME STATS</h2>
+        <div class="stats">
+          <div><span class="label-stat">Blocks</span><strong id="stat-blok">-</strong></div>
+          <div><span class="label-stat">Runs</span><strong id="stat-run">-</strong></div>
+          <div><span class="label-stat">Players</span><strong id="stat-pemain">-</strong></div>
+        </div>
+      </section>
+
+      <section class="panel-samping">
+        <h2>LATEST ACTIVITY</h2>
+        <div id="aktivitas"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
