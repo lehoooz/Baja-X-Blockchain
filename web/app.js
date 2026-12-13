@@ -31,6 +31,11 @@ async function muat() {
   const status = document.getElementById("status");
   status.className = "badge " + (data.valid ? "ok" : "rusak");
   status.textContent = data.valid
+    const banner = document.getElementById("banner");
+  banner.className = "banner " + (data.valid ? "ok" : "rusak");
+  banner.textContent = data.valid
+    ? "Status rantai: VALID, " + data.count + " blok utuh"
+    : "Peringatan: RANTAI RUSAK, data lama diubah dan terdeteksi";
     ? "RANTAI VALID, " + data.count + " blok"
     : "RANTAI RUSAK, data lama diubah";
 
