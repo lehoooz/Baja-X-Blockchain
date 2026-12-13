@@ -24,8 +24,6 @@ function tampilEvent(e) {
   return aman(e.detail);
 }
 
-const medali = ["\u{1F947}", "\u{1F948}", "\u{1F949}"];
-
 async function muat() {
   const data = await (await fetch("/api/blocks")).json();
   const papan = await (await fetch("/api/leaderboard")).json();
@@ -60,7 +58,6 @@ async function muat() {
   } else {
     tabel = "<table><thead><tr><th>#</th><th>Player</th><th>Time</th><th>Date</th><th>Block</th><th>Verified</th></tr></thead><tbody>";
     papan.forEach(function (r) {
-      const ikon = r.rank <= 3 ? "<span class='medal'>" + medali[r.rank - 1] + "</span>" : "";
       tabel += "<tr" + (r.rank === 1 ? " class='pertama'" : "") + "><td>" + ikon + r.rank
         + "</td><td class='pemain'>" + aman(r.player)
         + "</td><td class='waktu-run'>" + formatWaktu(r.duration_seconds)
@@ -96,7 +93,8 @@ async function kirim(path, body) {
   muat();
 }
 
-document.getElementById("btn-tambah").addEventListener("click", function () {
+document.getElementById("form-manual").addEventListener("submit", function (e) {
+  e.preventDefault();
   const isi = document.getElementById("data").value.trim();
   if (!isi) return;
   document.getElementById("data").value = "";

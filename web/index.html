@@ -4,88 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baja-X Speedrun Leaderboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<nav class="topbar">
-  <span class="brand">BAJA-X<span class="brand-aksen">RUN</span></span>
-  <span class="menu aktif">Leaderboards</span>
-  <span class="menu">Blockchain</span>
-  <span class="menu">Guides</span>
-  <span class="menu">Help</span>
-  <span class="spacer"></span>
-  <span id="status" class="badge ok">Memuat...</span>
-</nav>
+<header class="topbar">
+  <span class="brand">BAJA-X RUN</span>
+  <nav aria-label="Utama">
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#rantai-blok">Blockchain</a>
+  </nav>
+  <span id="status" class="status ok" role="status" aria-live="polite">Memuat...</span>
+</header>
 
 <main>
-  <section class="kartu-game">
-    <img class="cover" src="/logo.png" alt="Logo Baja-X">
-    <div>
-      <h1>Baja-X <span class="tahun">[2026]</span></h1>
-      <p class="seri">Baja-X Series</p>
-      <span class="chip">PC</span>
-      <div class="tautan">
-        <span class="chip gelap">Unity</span>
-        <span class="chip gelap">Private Blockchain</span>
-        <span class="chip gelap">Speedrun</span>
-      </div>
+  <section class="kartu-game" aria-labelledby="judul-game">
+    <img class="cover" src="/logo.png" alt="Logo Baja-X" width="1286" height="570">
+    <div class="info-game">
+      <h1 id="judul-game">Baja-X <span>[2026]</span></h1>
+      <p>Rekor speedrun Level 1, dicatat sebagai blok di node blockchain lokal.</p>
+      <ul class="chips" aria-label="Kategori">
+        <li class="chip aktif">LEVEL 1 ANY%</li>
+        <li class="chip">PC</li>
+        <li class="chip">UNITY</li>
+      </ul>
     </div>
+    <dl class="stats">
+      <div><dt>Blocks</dt><dd id="stat-blok">-</dd></div>
+      <div><dt>Runs</dt><dd id="stat-run">-</dd></div>
+      <div><dt>Players</dt><dd id="stat-pemain">-</dd></div>
+    </dl>
   </section>
 
-  <nav class="tabs">
-    <span class="tab aktif">Leaderboards</span>
-    <a class="tab" href="#rantai-blok">Blockchain</a>
-    <span class="tab">Rules</span>
-    <span class="tab">Stats</span>
-  </nav>
-
   <div class="layout">
-    <section class="kolom-utama">
-      <div class="kategori">
-        <span class="pill aktif">Level 1 Any%</span>
-        <span class="pill">Boss%</span>
-        <span class="pill">Skin Hunt</span>
+    <section id="leaderboard" class="panel" aria-labelledby="judul-leaderboard">
+      <div class="bar-panel">
+        <h2 id="judul-leaderboard">Leaderboard</h2>
+        <p>Tercepat paling atas. Tekan F di game saat finish.</p>
       </div>
-
-      <div class="panel-tabel">
-        <div class="bar-tabel">
-          <span class="judul-tabel">Leaderboard</span>
-          <span class="catatan">waktu tercatat di blockchain, tercepat paling atas</span>
-        </div>
-        <div id="peringkat"></div>
-      </div>
-
-      <section class="panel-kontrol">
-        <h2>Catat Manual</h2>
-        <input id="data" placeholder="Contoh: Skin Api pindah ke Pemain 2">
-        <button class="tambah" id="btn-tambah">Tambah Blok</button>
-        <button class="aksi" id="btn-validasi">Validasi Rantai</button>
-        <button class="bahaya" id="btn-rusak">Simulasi Ubah Data</button>
-        <button class="aksi" id="btn-reset">Reset</button>
-      </section>
-
-      <section id="rantai-blok">
-        <h2 class="judul-bagian">Rantai Blok</h2>
-        <div id="rantai"></div>
-      </section>
+      <div id="peringkat" class="gulir-tabel"></div>
     </section>
 
-    <aside class="kolom-samping">
-      <section class="panel-samping">
-        <h2>GAME STATS</h2>
-        <div class="stats">
-          <div><span class="label-stat">Blocks</span><strong id="stat-blok">-</strong></div>
-          <div><span class="label-stat">Runs</span><strong id="stat-run">-</strong></div>
-          <div><span class="label-stat">Players</span><strong id="stat-pemain">-</strong></div>
-        </div>
-      </section>
-
-      <section class="panel-samping">
-        <h2>LATEST ACTIVITY</h2>
-        <div id="aktivitas"></div>
-      </section>
+    <aside class="panel" aria-labelledby="judul-aktivitas">
+      <div class="bar-panel">
+        <h2 id="judul-aktivitas">Latest Activity</h2>
+      </div>
+      <div id="aktivitas"></div>
     </aside>
   </div>
+
+  <section id="rantai-blok" class="panel" aria-labelledby="judul-rantai">
+    <div class="bar-panel">
+      <h2 id="judul-rantai">Rantai Blok</h2>
+      <form id="form-manual" class="kontrol">
+        <label for="data">Catat manual</label>
+        <input id="data" name="data" placeholder="Contoh: Skin Api pindah ke Pemain 2">
+        <button type="submit" class="utama">Tambah Blok</button>
+        <button type="button" id="btn-validasi">Validasi</button>
+        <button type="button" id="btn-rusak" class="bahaya">Simulasi Ubah Data</button>
+        <button type="button" id="btn-reset">Reset</button>
+      </form>
+    </div>
+    <div id="rantai" class="gulir-rantai"></div>
+  </section>
 </main>
 
 <script src="/app.js"></script>
