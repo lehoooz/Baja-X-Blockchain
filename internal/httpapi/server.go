@@ -2,8 +2,10 @@ package httpapi
 
 import (
 	"encoding/json"
+	"io/fs"
 	"log"
 	"net/http"
+	"os"
 
 	"github.com/lehoooz/Baja-X-Blockchain/internal/blockchain"
 	"github.com/lehoooz/Baja-X-Blockchain/internal/store"
@@ -23,13 +25,28 @@ func NewServer(chain *blockchain.Chain, st *store.JSONStore) *Server {
 // Handler mendaftarkan semua rute dashboard dan API.
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
-	mux.Handle("GET /", http.FileServerFS(web.Files))
+	// Baca file dashboard langsung dari folder web di disk bila ada,
+	// jadi perubahan HTML, CSS, dan JS cukup refresh browser tanpa restart server.
+	// Bila folder web tidak ada, pakai file yang tertanam di binary.
+	var berkas fs.FS = web.Files
+	if info, err := os.Stat("web"); err == nil && info.IsDir() {
+		berkas = os.DirFS("web")
+	}
+	mux.Handle("GET /", tanpaCache(http.FileServerFS(berkas)))
 	mux.HandleFunc("GET /api/blocks", s.handleBlocks)
 	mux.HandleFunc("GET /api/leaderboard", s.handleLeaderboard)
 	mux.HandleFunc("POST /api/events", s.handleAddEvent)
 	mux.HandleFunc("POST /api/demo/tamper", s.handleTamper)
 	mux.HandleFunc("POST /api/demo/reset", s.handleReset)
 	return mux
+}
+
+// tanpaCache mencegah browser menyimpan salinan lama dashboard.
+func tanpaCache(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		next.ServeHTTP(w, r)
+	})
 }
 
 func (s *Server) simpan() {

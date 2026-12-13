@@ -12,7 +12,8 @@ type Chain struct {
 	blocks []Block
 }
 
-// NewChain membuat rantai baru berisi blok genesis dan dua catatan skin awal.
+// NewChain membuat rantai baru berisi blok genesis saja.
+// Blok berikutnya semua catatan asli dari permainan.
 func NewChain() *Chain {
 	c := &Chain{}
 	genesis := Block{
@@ -23,8 +24,6 @@ func NewChain() *Chain {
 	}
 	genesis.mine()
 	c.blocks = append(c.blocks, genesis)
-	c.AddEvent(Event{Type: EventSkin, Player: "Pemain 1", Detail: "Pemain 1 mendapat skin Api Baja-X"})
-	c.AddEvent(Event{Type: EventSkin, Player: "Pemain 2", Detail: "Pemain 2 mendapat skin Es Baja-X"})
 	return c
 }
 
@@ -111,11 +110,21 @@ func (c *Chain) Leaderboard() []LeaderboardEntry {
 
 // TamperDemo mengubah data blok lama tanpa menghitung ulang hash,
 // untuk menunjukkan validasi akan mendeteksi perubahan itu.
+// Catatan: simulasi ini mengubah data di server yang sama, bukan serangan
+// dari luar. Ini hanya peragaan cara deteksinya bekerja.
 func (c *Chain) TamperDemo() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	// Utamakan blok speedrun, seolah rekor lama diubah jadi lebih cepat.
+	for i := range c.blocks {
+		if c.blocks[i].Event.Type == EventSpeedrun {
+			c.blocks[i].Event.DurationSeconds = 1
+			c.blocks[i].Event.Detail = c.blocks[i].Event.Player + " selesai dalam 1 detik (diubah diam-diam)"
+			return
+		}
+	}
 	if len(c.blocks) > 1 {
-		c.blocks[1].Event.Detail = "Pemain 1 mendapat skin Api Baja-X dan 999999 koin"
+		c.blocks[1].Event.Detail = c.blocks[1].Event.Detail + " dan 999999 koin (diubah diam-diam)"
 	}
 }
 
